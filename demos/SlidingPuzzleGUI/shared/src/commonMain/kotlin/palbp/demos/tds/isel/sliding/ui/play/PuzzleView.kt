@@ -1,4 +1,4 @@
-package palbp.demos.tds.isel.sliding.ui
+package palbp.demos.tds.isel.sliding.ui.play
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row

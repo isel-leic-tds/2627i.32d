@@ -4,7 +4,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.tooling.preview.Preview
 import palbp.demos.tds.isel.sliding.ui.MainScreen
-import palbp.demos.tds.isel.sliding.ui.PuzzleScreen
+import palbp.demos.tds.isel.sliding.ui.play.PuzzleScreen
+import palbp.demos.tds.isel.sliding.ui.play.PuzzleScreenViewModel
 
 @Composable
 @Preview
@@ -19,7 +20,8 @@ fun App() {
             })
             Route.PUZZLE -> {
                 println("Navigate to ${Route.PUZZLE}. Current screen is $currentRoute")
-                PuzzleScreen()
+                val playViewModel = PuzzleScreenViewModel()
+                PuzzleScreen(playViewModel)
             }
             Route.ABOUT -> {
                 println("Navigate to ${Route.ABOUT}. Current screen is $currentRoute")
