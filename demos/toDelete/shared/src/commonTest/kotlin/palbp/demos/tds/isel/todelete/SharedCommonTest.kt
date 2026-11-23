@@ -1,4 +1,4 @@
-package palbp.demos.tds.isel.sliding
+package palbp.demos.tds.isel.todelete
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

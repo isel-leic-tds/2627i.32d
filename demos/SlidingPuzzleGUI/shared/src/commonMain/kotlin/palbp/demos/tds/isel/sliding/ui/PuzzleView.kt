@@ -8,27 +8,31 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-
-const val SIDE = 3
+import palbp.demos.tds.isel.sliding.domain.Board
 
 @Composable
 fun PuzzleView(
-    onPieceClick: (Int) -> Unit,
+    model: Board,
+    onPieceClick: (Board.Piece) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier) {
-        repeat(times = SIDE) { row ->
+        repeat(times = Board.SIDE) { row ->
             Row {
-                repeat(times = SIDE) { column ->
-                    val value = row * SIDE + (column + 1)
-                    if (value < SIDE * SIDE)
-                        PieceView(value = value, onClick = { onPieceClick(value) })
-                    if (column < SIDE - 1)
+                repeat(times = Board.SIDE) { column ->
+                    val maybePiece = model[row, column]
+                    if (maybePiece != null) {
+                        PieceView(value = maybePiece.value, onClick = { onPieceClick(maybePiece) })
+                    }
+                    else {
+                        SpaceView()
+                    }
+                    if (column < Board.SIDE - 1)
                         Spacer(modifier = Modifier.size(4.dp))
                 }
             }
 
-            if (row < SIDE - 1)
+            if (row < Board.SIDE - 1)
                 Spacer(modifier = Modifier.size(4.dp))
         }
     }
@@ -38,6 +42,7 @@ fun PuzzleView(
 @Preview
 fun PuzzleViewPreview() {
     PuzzleView(
+        model = Board(),
         onPieceClick = {}
     )
 }

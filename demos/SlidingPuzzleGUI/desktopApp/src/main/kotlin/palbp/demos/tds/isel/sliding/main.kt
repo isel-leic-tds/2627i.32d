@@ -10,7 +10,7 @@ fun main() = application {
 
     Window(
         onCloseRequest = ::exitApplication,
-        state = rememberWindowState(size = DpSize(300.dp, 600.dp)),
+        state = rememberWindowState(size = DpSize(600.dp, 600.dp)),
         title = "Sliding Puzzle",
     ) {
         App()

@@ -1,5 +1,6 @@
 package palbp.demos.tds.isel.sliding.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -14,6 +15,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.painterResource
+import slidingpuzzlegui.shared.generated.resources.Res
+import slidingpuzzlegui.shared.generated.resources.slb
+
+val PIECE_SIZE = 100.dp
 
 @Composable
 fun PieceView(value: Int, onClick: () -> Unit) {
@@ -21,16 +27,26 @@ fun PieceView(value: Int, onClick: () -> Unit) {
     Box(
         contentAlignment = Center,
         modifier = Modifier
-            .size(100.dp)
+            .size(PIECE_SIZE)
             .border(width = 2.dp, color = Color.Black, shape = boxShape)
             .clip(shape = boxShape)
             .clickable { onClick() }
     ) {
+        Image(
+            painterResource(Res.drawable.slb),
+            alpha = 0.2f,
+            contentDescription = null
+        )
         Text(
             fontSize = 54.sp,
             text = value.toString(),
         )
     }
+}
+
+@Composable
+fun SpaceView() {
+    Box(modifier = Modifier.size(PIECE_SIZE))
 }
 
 @Composable
