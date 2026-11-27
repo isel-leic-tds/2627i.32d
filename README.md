@@ -110,3 +110,131 @@ References:
   * Purpose and benefits of the command design pattern
   * Designing a command hierarchy for the "8 Puzzle" application
 * [Video lecture - Aula 07](https://www.youtube.com/watch?v=kcRfAz68xW0&list=PLCNf6hgdTqfM&index=7) (in Portuguese)
+
+-----------
+
+### Week 5 (05/10/2026) - Practical classes for the development of the first assignment
+
+#### National holiday on 05/10/2026 - no classes
+
+-----------
+
+### Week 6 (12/10/2026)
+
+#### Part 1 - Building a UI in a console application (continued)
+* Iplementing the REPL (Read-Evaluate-Print Loop) pattern in a console application (continued)
+  * Implementing the command hierarchy for the "8 Puzzle" application
+* Error handling in a console application
+  * Purpose and benefits of error handling
+  * Discussion on the relevance of domain specific errors
+* Exception handling in Kotlin
+  * [Kotlin's exception hierarchy](https://kotlinlang.org/docs/exceptions.html#exception-hierarchy)
+  * [Kotlin's try-catch-finally expressions](https://kotlinlang.org/docs/exceptions.html#try-catch-finally-expressions)
+  * [Kotlin's throw expression](https://kotlinlang.org/docs/exceptions.html#throw-expression)
+* [Video lecture - Aula 08 - parte 1](https://www.youtube.com/watch?v=Ci4cfN8cIqg&list=PLCNf6hgdTqfM&index=8) (in Portuguese)
+* [Video lecture - Aula 08 - parte 2](https://www.youtube.com/watch?v=3RjeAA-nnJQ&list=PLCNf6hgdTqfM&index=9) (in Portuguese)
+
+#### Part 2 - Building a UI in a console application (continued)
+* Building an automatic solver for the "8 Puzzle" application
+  * Introduction to path finding algorithms
+  * Application of path finding algorithms to the "8 Puzzle" application
+* Automated testing, revisited
+  * Code coverage
+* Identity vs equivalence, revisited
+  * [Equality in Kotlin](https://kotlinlang.org/docs/equality.html)
+  * Canonical methods in Kotlin
+  * Base class for all types in Kotlin: [Any](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/)
+* [Video lecture - Aula 09](https://www.youtube.com/watch?v=L270M2IaLhY&list=PLCNf6hgdTqfM&index=10) (in Portuguese)
+
+-----------
+
+### Week 7 (19/10/2026) - Practical classes for the development of the first assignment
+
+-----------
+
+### Week 8 (26/10/2026)
+
+#### Part 1 - Practical class (26/10/2026)
+* Practical class for the development of the first assignment
+
+#### Part 2 - Mutability and immutability in Kotlin, revisited
+* Mutable and immutable data structures
+  * Implementing a MutableStack in Kotlin using a mutable list 
+* Introduction to generics in Kotlin
+  * Purpose and benefits of generics
+  * [Kotlin's generic classes](https://kotlinlang.org/docs/generics.html#generic-classes)
+  * [Kotlin's generic functions](https://kotlinlang.org/docs/generics.html#generic-functions)
+* Kotlin properties, revisited
+  * [Kotlin's properties](https://kotlinlang.org/docs/properties.html)
+* [Video lecture - Aula 10](https://www.youtube.com/watch?v=FRZJIqdPXt0&list=PLCNf6hgdTqfM&index=11) (in Portuguese)
+
+-----------
+
+### Week 9 (02/11/2026)
+
+#### Part 1 - Building a GUI with Compose for Desktop
+* Continuation of the previous lecture:
+  * Mutable and immutable data structures
+    * Implementing a MutableStack in Kotlin using a custom linked list
+    * Challenge: Implementing a MutableStack in Kotlin using a custom linked list
+* Introduction to GUI programming with Compose for Desktop
+  * Composable functions
+    * Stateless composable functions
+    * [Compose modifiers](https://developer.android.com/develop/ui/compose/modifiers)
+  * Event handling in Compose for Desktop: introduction
+  * [Kotlin's Compose for Desktop](https://www.jetbrains.com/lp/compose/)
+* [Slides for the lecture](https://github.com/isel-leic-tds/2627i.32d/tree/main/slides)
+* [Video lecture - Aula 11](https://www.youtube.com/watch?v=OKHJ1eNuL2o&list=PLCNf6hgdTqfM&index=12) (in Portuguese)
+   
+#### Part 2 - Building a GUI with Compose for Desktop (continued)
+* Compose for Desktop: a declarative UI framework
+  * Event handling in Compose for Desktop: continuation
+  * Composable functions, continued
+    * Layout composable functions: Column, Row, Box, etc.
+    * Stateful composable functions
+    * Primitives: `remember` and `mutableStateOf`
+* Compose programming model: [Thinking in Compose](https://developer.android.com/develop/ui/compose/mental-model)
+* Sate management in Compose for Desktop
+  * [Lifecycle of a composable function](https://developer.android.com/develop/ui/compose/lifecycle)
+  * [State management in Compose for Desktop](https://developer.android.com/jetpack/compose/state)
+* [Slides for the lecture](https://github.com/isel-leic-tds/2627i.32d/tree/main/slides)
+* [Video lecture - Aula 12](https://www.youtube.com/watch?v=jNmmDvFOrrk&list=PLCNf6hgdTqfM&index=13) (in Portuguese)
+
+-----------
+
+### Week 10 (09/11/2026) - Practical classes for the development of the second assignment
+
+-----------
+
+### Week 11 (16/11/2026) - Building a GUI with Compose for Desktop (continued)
+* Applying the Compose programming model to the design of a GUI for the "8 Puzzle" application
+  * Composable functions, continued
+    * Layout composable functions: Column, Row, Box, etc.
+    * Stateful composable functions
+    * Primitives: `remember` and `mutableStateOf`
+  * Event handling in Compose for Desktop: continuation
+* [Video lecture - Aula 13](https://www.youtube.com/watch?v=LKX3spUFSzI&list=PLCNf6hgdTqfM&index=14) (in Portuguese)
+* [Video lecture - Aula 14](https://www.youtube.com/watch?v=DX1HtvT27iU&list=PLCNf6hgdTqfM&index=15) (in Portuguese)
+
+-----------
+
+### Week 12 (23/11/2026)
+
+#### Part 1 - Building a GUI with Compose for Desktop (continued)
+* Applying the Compose programming model to the design of a GUI for the "8 Puzzle" application (continued)
+* Design patterns for GUI programming
+  * Model-View-Controller (MVC) design pattern
+  * Model-View-ViewModel (MVVM) design pattern
+* Applying the MVVM design pattern to the design of a GUI for the "8 Puzzle" application
+* [Video lecture - Aula 15](https://www.youtube.com/watch?v=LKX3spUFSzI&list=PLCNf6hgdTqfM&index=16) (in Portuguese)
+
+#### Part 2 - Building a GUI with Compose for Desktop (continued)
+* State management (continued)
+  * View state and application state
+  * State hoisting
+  * [State management in Compose for Desktop](https://developer.android.com/jetpack/compose/state)
+  * [Lifecycle of a composable function](https://developer.android.com/develop/ui/compose/lifecycle)
+* Internal and external representations
+  * Storage of application state
+  * Serialization and deserialization of application state
+* [Video lecture - Aula 16]() (in Portuguese)
