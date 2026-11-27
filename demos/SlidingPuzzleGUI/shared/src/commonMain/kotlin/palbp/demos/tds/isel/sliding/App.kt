@@ -1,31 +1,24 @@
 package palbp.demos.tds.isel.sliding
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.*
-import androidx.compose.ui.tooling.preview.Preview
-import palbp.demos.tds.isel.sliding.ui.MainScreen
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import palbp.demos.tds.isel.sliding.ui.about.AboutScreen
 import palbp.demos.tds.isel.sliding.ui.play.PuzzleScreen
 import palbp.demos.tds.isel.sliding.ui.play.PuzzleScreenViewModel
 
 @Composable
-@Preview
-fun App() {
+fun App(currentRoute: Route) {
     MaterialTheme {
         println("Running composition")
-        var currentRoute: Route by remember { mutableStateOf(Route.MAIN) }
         when (currentRoute) {
-            Route.MAIN -> MainScreen(onNavigateTo = {
-                println("Navigate to $it. Current screen is $currentRoute")
-                currentRoute = it
-            })
+            Route.MAIN -> { }
             Route.PUZZLE -> {
-                println("Navigate to ${Route.PUZZLE}. Current screen is $currentRoute")
-                val playViewModel = PuzzleScreenViewModel()
-                PuzzleScreen(playViewModel)
+                val puzzleVM = remember { PuzzleScreenViewModel() }
+                PuzzleScreen(puzzleVM)
             }
             Route.ABOUT -> {
-                println("Navigate to ${Route.ABOUT}. Current screen is $currentRoute")
-                /* AboutScreen() */
+                AboutScreen()
             }
         }
     }

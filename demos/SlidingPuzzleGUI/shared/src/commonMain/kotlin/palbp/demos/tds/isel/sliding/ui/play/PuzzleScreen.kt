@@ -7,7 +7,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 @Composable
-fun PuzzleScreen(viewModel: PuzzleScreenViewModel = PuzzleScreenViewModel()) {
+fun PuzzleScreen(viewModel: PuzzleScreenViewModel) {
+    println("PuzzleScreen called")
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.fillMaxSize()
@@ -15,9 +16,8 @@ fun PuzzleScreen(viewModel: PuzzleScreenViewModel = PuzzleScreenViewModel()) {
         PuzzleView(
             model = viewModel.model.value,
             onPieceClick = {
-                println("Piece clicked: ${it.value}")
+                println("View model is ${viewModel.hashCode()}")
                 viewModel.move(it)
-                println("puzzle after move: ${viewModel.model.value}")
             }
         )
     }
