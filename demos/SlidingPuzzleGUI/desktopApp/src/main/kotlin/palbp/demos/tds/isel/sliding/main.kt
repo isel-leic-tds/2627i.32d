@@ -3,6 +3,7 @@ package palbp.demos.tds.isel.sliding
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -10,6 +11,11 @@ import androidx.compose.ui.window.MenuBar
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Script for next lecture.
@@ -40,11 +46,26 @@ fun main() = application {
         title = "Sliding Puzzle",
     ) {
         var currentRoute: Route by remember { mutableStateOf(Route.MAIN) }
+        val scope = rememberCoroutineScope()
+
         MenuBar {
             Menu("Puzzle") {
                 Item("New", onClick = { currentRoute = Route.PUZZLE })
-                Item("Load", onClick = { })
-                Item("Save", onClick = {})
+                Item("Load", onClick = {
+                    currentRoute = Route.LOADING
+                    scope.launch {
+                        while(true) {
+                            withContext(Dispatchers.IO) {
+                                println("Loading...")
+                                Thread.sleep(5000)
+                            }
+                        }
+                    }
+                    println("onClick ends")
+                })
+                Item("Save", onClick = {
+
+                })
             }
             Menu("About") {
                 Item("About", onClick = { currentRoute = Route.ABOUT })

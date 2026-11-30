@@ -5,6 +5,7 @@ import palbp.demos.tds.isel.sliding.domain.ports.Storage
 
 class FileStorage : Storage<String, Board> {
     override fun create(key: String, data: Board) {
+        // There be lions and dragons
         TODO("Not yet implemented")
     }
 
