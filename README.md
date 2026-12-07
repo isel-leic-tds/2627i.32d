@@ -237,4 +237,28 @@ References:
 * Internal and external representations
   * Storage of application state
   * Serialization and deserialization of application state
-* [Video lecture - Aula 16]() (in Portuguese)
+* [Video lecture - Aula 16](https://www.youtube.com/watch?v=PHbX_pWtBsc&list=PLCNf6hgdTqfM&index=17) (in Portuguese)
+
+-----------
+
+### Week 13 (30/11/2026)
+
+#### Part 1 - Compose's Execution Model
+* Introduction to Kotlin' concurrency model: [Kotlin's Coroutines](https://kotlinlang.org/docs/coroutines-overview.html)
+  * Description of its main elements: 
+    * Coroutines
+    * Dispatchers
+    * Funções _suspend_
+    * Scopes
+* Compose's execution model:
+  * Execution of event handlers
+  * Message loop: execution of the main thread
+  * Consequences: advantages and restrictions
+* [Video lecture - Aula 17](https://www.youtube.com/watch?v=UOuyMcJsRt0&list=PLCNf6hgdTqfM&index=18) (in Portuguese)
+
+### Part 2 - Compose's Execution Model (continued)
+* Performing I/O operations in a Compose application
+  * The problem
+  * One possible solution (we will see better solutions in the Concurrency Programming course)
+  * The implementation in the "8 Puzzle" application
+* [Video lecture - Aula 18]() (in Portuguese)

@@ -18,8 +18,9 @@ class BoardSerializer : Serializer<Board> {
 
     override fun deserialize(data: String): Board {
         val pieces = mutableListOf<Board.Piece?>()
-        data.split(" ").forEach { elem ->
-            val maybePiece = if (elem != "-") null else Board.Piece(elem.toInt())
+        val serializedPieces = data.trim().split(" ")
+        serializedPieces.forEach { elem ->
+            val maybePiece = if (elem == "-") null else Board.Piece(elem.toInt())
             pieces.add(maybePiece)
         }
         return Board(pieces)
