@@ -17,6 +17,7 @@ fun PuzzleScreen(viewModel: PuzzleScreenViewModel) {
         verticalArrangement = Arrangement.Center,
         modifier = Modifier.fillMaxSize()
     ) {
+        println("Puzzle screen rendered")
         val currentBoard = viewModel.model.value
         currentBoard?.let { board ->
             PuzzleView(
@@ -25,7 +26,7 @@ fun PuzzleScreen(viewModel: PuzzleScreenViewModel) {
             )
 
             Button(
-                onClick = { viewModel.reset() }
+                onClick = { viewModel.solve() }
             ) {
                 Text("Solve")
             }

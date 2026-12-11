@@ -12,17 +12,8 @@ import palbp.demos.tds.isel.sliding.adapters.FileStorage
 import palbp.demos.tds.isel.sliding.ui.play.PuzzleScreenViewModel
 
 /**
- * Script for next lecture.
- * 1 - Discuss the implementation of the [FileStorage] and the [PuzzleSerializer]
- * 2 - Discuss new Routes representation
- * 3 - Present system environment variables and the System.getProperty() method
- * 4 - Wire up the menus and the routes, using the new Route representation (naive implementation)
- *      4.1 - Dependencies required by the [PuzzleScreenViewModel] should be injected through its constructor
- *      4.2 - The [PuzzleScreenViewModel] should be created in the [App] composable, and passed to the [PuzzleScreen] composable
- *      4.3 - Discuss the lifecycle of the [PuzzleScreenViewModel] and the [PuzzleScreen] composable, and how to manage the state of the application
- * 5 - Fixing the current implementation according to the concurrency model (i.e. launching coroutines in the [PuzzleScreenViewModel])
- * 6 - Adding support for automatic solving of the puzzle, using the solver implemented in the domain layer
- * 5 - NEW REQUIREMENT: Title of the window should include the name of the displayed route
+ * 1 - Adding support for automatic solving of the puzzle, using the solver implemented in the domain layer
+ * 2 - NEW REQUIREMENT: Title of the window should include the name of the displayed route
  */
 fun main() {
 

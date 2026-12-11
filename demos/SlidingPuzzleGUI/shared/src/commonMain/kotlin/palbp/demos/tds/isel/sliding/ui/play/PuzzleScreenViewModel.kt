@@ -4,9 +4,13 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import palbp.demos.tds.isel.sliding.domain.Board
+import palbp.demos.tds.isel.sliding.domain.findSolution
 import palbp.demos.tds.isel.sliding.domain.ports.Storage
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * ViewModel for the [PuzzleScreen].
@@ -61,7 +65,7 @@ class PuzzleScreenViewModel(
      * Resets the puzzle to its initial state.
      */
     fun reset() {
-        model.value = Board()
+        model.value = Board.createRandom()
     }
 
     /**
@@ -74,6 +78,28 @@ class PuzzleScreenViewModel(
         currentPuzzle?.let {
             val newBoard = it.move(piece)
             model.value = newBoard
+        }
+    }
+
+    /**
+     * Solves the current puzzle, if possible.
+     */
+    fun solve() {
+        scope.launch {
+            model.value?.let {
+                val moves = withContext(Dispatchers.Default) {
+                    println("Solving puzzle in thread ${Thread.currentThread().name}...")
+                    findSolution(it)
+                }
+
+                println("Puzzle solving show in thread ${Thread.currentThread().name}")
+                var current = model.value
+                moves?.forEach { move ->
+                    current = current?.movePieceAt(move)
+                    model.value = current
+                    delay(1000.milliseconds)
+                }
+            }
         }
     }
 }
